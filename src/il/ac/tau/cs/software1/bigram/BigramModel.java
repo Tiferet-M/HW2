@@ -1,7 +1,9 @@
 package il.ac.tau.cs.software1.bigram;
 
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.util.Locale;
 import java.util.Arrays;
@@ -135,7 +137,26 @@ public class BigramModel {
      * @pre: fileName is a legal file path
      */
     public void saveModel(String fileName) throws IOException { // Question 3
-        // TODO: implement
+        BufferedWriter vocWriter = new BufferedWriter(new FileWriter(fileName + VOC_FILE_SUFFIX));
+        int wordsNum = mVocabulary.length;
+        vocWriter.write(wordsNum + " words" + System.lineSeparator());
+        int i = 0;
+        while (i < wordsNum) {
+            vocWriter.write(i + "," + mVocabulary[i] + System.lineSeparator());
+            i++;
+        }
+        vocWriter.close();
+
+        BufferedWriter countsWriter = new BufferedWriter(new FileWriter(fileName + COUNTS_FILE_SUFFIX));
+        for (int m = 0; m < wordsNum; m++) {
+            for (int n = 0; n < wordsNum; n++) {
+                int countsNum = mBigramCounts[m][n];
+                if (countsNum != 0) {
+                    countsWriter.write(m + "," + n + ":" + countsNum + System.lineSeparator());
+                }
+            }
+        }
+        countsWriter.close();
     }
 
     /*
