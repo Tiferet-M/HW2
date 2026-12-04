@@ -1,7 +1,10 @@
 package il.ac.tau.cs.software1.bigram;
 
+import java.io.BufferedReader;
+import java.io.FileReader;
 import java.io.IOException;
 import java.util.Locale;
+import java.util.Arrays;
 
 public class BigramModel {
     public static final int MAX_VOCABULARY_SIZE = 14500;
@@ -79,8 +82,25 @@ public class BigramModel {
      * @post: mBigramCounts = prev(mBigramCounts)
      */
     public String[] buildVocabularyIndex(String fileName) throws IOException { // Question 1
-        // TODO: implement
-        return null;
+        BufferedReader reader = new BufferedReader(new FileReader(fileName));
+        String line;
+        String[] wordsInLine;
+        String[] tokens = new String[MAX_VOCABULARY_SIZE];
+        int count = 0;
+        while ((line = reader.readLine()) != null) {
+            wordsInLine = line.trim().split("\\s+");
+            int i = 0;
+            while (i < wordsInLine.length) {
+                String normaWord = normalizeWord(wordsInLine[i]);
+                if (normaWord != null && findIndex(tokens, normaWord) == ELEMENT_NOT_FOUND && count < MAX_VOCABULARY_SIZE) {
+                    tokens[count] = normaWord;
+                    count++;
+                }
+                i++;
+            }
+        }
+        reader.close();
+        return Arrays.copyOf(tokens, count);
     }
 
     /*
